@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(800, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ljis"]
+size = Vector2(200, 40)
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
 radius = 12.0
 height = 48.0
@@ -20,6 +23,20 @@ shape = SubResource("RectangleShape2D_7dm0k")
 [node name="GroundVisual" type="Polygon2D" parent="Ground" unique_id=256862803]
 color = Color(0.1882353, 0.20392157, 0.30980393, 1)
 polygon = PackedVector2Array(-400, -20, 400, -20, 400, 20, -400, 20)
+uv = PackedVector2Array(-157.19998, -5.5999985)
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=108749919]
+position = Vector2(300, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=481146410]
+shape = SubResource("RectangleShape2D_8ljis")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform2" unique_id=484412247]
+shape = SubResource("RectangleShape2D_8ljis")
+
+[node name="GroundVisual" type="Polygon2D" parent="Platform2" unique_id=264486679]
+color = Color(0.1882353, 0.20392157, 0.30980393, 1)
+polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)
 uv = PackedVector2Array(-157.19998, -5.5999985)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1968741645]
