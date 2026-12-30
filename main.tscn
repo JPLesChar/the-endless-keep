@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cemq3rhympu1a"]
+
+[ext_resource type="Script" uid="uid://b65d03hdmju7h" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(800, 40)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
+radius = 12.0
+height = 48.0
+
+[node name="Main" type="Node2D" unique_id=846583887]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1194049735]
+position = Vector2(400, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1942180373]
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground" unique_id=256862803]
+color = Color(0.1882353, 0.20392157, 0.30980393, 1)
+polygon = PackedVector2Array(-400, -20, 400, -20, 400, 20, -400, 20)
+uv = PackedVector2Array(-157.19998, -5.5999985)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1968741645]
+position = Vector2(100, 400)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=236952452]
+shape = SubResource("CapsuleShape2D_7dm0k")
+
+[node name="PlayerVisual" type="Polygon2D" parent="Player" unique_id=1223792511]
+color = Color(0.2509804, 0.8784314, 0.8156863, 1)
+polygon = PackedVector2Array(-12, -24, 12, -24, 12, 24, -12, 24)
