@@ -39,6 +39,34 @@ color = Color(0.1882353, 0.20392157, 0.30980393, 1)
 polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)
 uv = PackedVector2Array(-157.19998, -5.5999985)
 
+[node name="Platform3" type="StaticBody2D" parent="." unique_id=31378786]
+position = Vector2(450, 390)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3" unique_id=1808836589]
+shape = SubResource("RectangleShape2D_8ljis")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform3" unique_id=850167317]
+shape = SubResource("RectangleShape2D_8ljis")
+
+[node name="GroundVisual" type="Polygon2D" parent="Platform3" unique_id=778979148]
+color = Color(0.1882353, 0.20392157, 0.30980393, 1)
+polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)
+uv = PackedVector2Array(-157.19998, -5.5999985)
+
+[node name="Platform4" type="StaticBody2D" parent="." unique_id=1398266151]
+position = Vector2(600, 310)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4" unique_id=481848764]
+shape = SubResource("RectangleShape2D_8ljis")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform4" unique_id=80882365]
+shape = SubResource("RectangleShape2D_8ljis")
+
+[node name="GroundVisual" type="Polygon2D" parent="Platform4" unique_id=1990820367]
+color = Color(0.1882353, 0.20392157, 0.30980393, 1)
+polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)
+uv = PackedVector2Array(-157.19998, -5.5999985)
+
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1968741645]
 position = Vector2(100, 400)
 script = ExtResource("1_ig7tw")
