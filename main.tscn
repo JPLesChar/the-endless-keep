@@ -132,6 +132,14 @@ shape = SubResource("CapsuleShape2D_h2yge")
 color = Color(0.21568628, 0.25490198, 0.31764707, 1)
 polygon = PackedVector2Array(0, -40, 25, -25, 25, 25, 0, 40, -25, 25, -25, -25)
 
+[node name="VictoryLayer" type="CanvasLayer" parent="." unique_id=1562856442]
+
+[node name="VictoryFlash" type="ColorRect" parent="VictoryLayer" unique_id=655637647]
+visible = false
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(1, 0.95686275, 0.7607843, 1)
+
 [connection signal="body_entered" from="Ghost/DetectionArea" to="Ghost" method="_on_detection_area_body_entered"]
 [connection signal="body_entered" from="SealBeacon1" to="." method="_on_seal_beacon_1_body_entered"]
 [connection signal="body_entered" from="ExitPortal" to="." method="_on_exit_portal_body_entered"]

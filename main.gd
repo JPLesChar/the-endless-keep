@@ -19,8 +19,12 @@ func _on_seal_beacon_1_body_entered(body: Node2D) -> void:
 
 
 func _on_exit_portal_body_entered(body: Node2D) -> void:
-	print("PORTAL SIGNAL FIRED")
-	print("Portal detected: ", body.name)
 	if body.name == "Player":
-		print("Hero entered the portal!")
-		
+		if $ExitPortal/PortalVisual.color == Color("#2563EB"):
+			$VictoryLayer/VictoryFlash.visible = true
+			var flash = $VictoryLayer/VictoryFlash
+			flash.modulate.a = 1.0
+			var tween = create_tween()
+			tween.tween_property(flash, "modulate:a", 0.0, 1.5)
+			tween.tween_callback(func(): flash.visible = false)
+			print("Hero escaped!")
