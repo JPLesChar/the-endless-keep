@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cemq3rhympu1a"]
 
 [ext_resource type="Script" uid="uid://b65d03hdmju7h" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dc5ybnc4weqwm" path="res://ghost.gd" id="2_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(800, 40)
@@ -11,6 +12,10 @@ size = Vector2(200, 40)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
 radius = 12.0
 height = 48.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3lop"]
+radius = 14.0
+height = 44.0
 
 [node name="Main" type="Node2D" unique_id=846583887]
 
@@ -77,3 +82,14 @@ shape = SubResource("CapsuleShape2D_7dm0k")
 [node name="PlayerVisual" type="Polygon2D" parent="Player" unique_id=1223792511]
 color = Color(0.2509804, 0.8784314, 0.8156863, 1)
 polygon = PackedVector2Array(-12, -24, 12, -24, 12, 24, -12, 24)
+
+[node name="Ghost" type="CharacterBody2D" parent="." unique_id=1688756543]
+position = Vector2(350, 426)
+script = ExtResource("2_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ghost" unique_id=660092000]
+shape = SubResource("CapsuleShape2D_i3lop")
+
+[node name="GhostVisual" type="Polygon2D" parent="Ghost" unique_id=1739145666]
+color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+polygon = PackedVector2Array(-14, -22, 14, -22, 14, 22, -14, 22)
