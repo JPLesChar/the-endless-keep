@@ -15,3 +15,9 @@ func _on_seal_beacon_1_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		$SealBeacon1/BeaconVisual.color = Color("#40E0D0")
 		print("Seal Beacon activated!")
+
+
+func _on_exit_portal_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		print("Hero entered the portal!")
+		

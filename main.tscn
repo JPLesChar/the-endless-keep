@@ -25,6 +25,10 @@ height = 50.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 20.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2yge"]
+radius = 35.0
+height = 80.0
+
 [node name="Main" type="Node2D" unique_id=846583887]
 script = ExtResource("1_h2yge")
 
@@ -117,6 +121,16 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="BeaconVisual" type="Polygon2D" parent="SealBeacon1" unique_id=213837827]
 color = Color(1, 0.84313726, 0, 1)
 polygon = PackedVector2Array(0, -20, 20, 0, 0, 20, -20, 0)
+
+[node name="ExitPortal" type="Area2D" parent="." unique_id=458196115]
+position = Vector2(660, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitPortal" unique_id=428193033]
+shape = SubResource("CapsuleShape2D_h2yge")
+
+[node name="PortalVisual" type="Polygon2D" parent="ExitPortal" unique_id=1833545628]
+color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+polygon = PackedVector2Array(0, -40, 25, -25, 25, 25, 0, 40, -25, 25, -25, -25)
 
 [connection signal="body_entered" from="Ghost/DetectionArea" to="Ghost" method="_on_detection_area_body_entered"]
 [connection signal="body_entered" from="SealBeacon1" to="." method="_on_seal_beacon_1_body_entered"]
