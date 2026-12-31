@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cemq3rhympu1a"]
 
+[ext_resource type="Script" uid="uid://dom88vqphu35q" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://b65d03hdmju7h" path="res://player.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dc5ybnc4weqwm" path="res://ghost.gd" id="2_0xm2m"]
 
@@ -21,7 +22,11 @@ height = 44.0
 radius = 18.0
 height = 50.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 20.0
+
 [node name="Main" type="Node2D" unique_id=846583887]
+script = ExtResource("1_h2yge")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1194049735]
 position = Vector2(400, 550)
@@ -103,4 +108,15 @@ polygon = PackedVector2Array(-14, -22, 14, -22, 14, 22, -14, 22)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ghost/DetectionArea" unique_id=71647330]
 shape = SubResource("CapsuleShape2D_0xm2m")
 
+[node name="SealBeacon1" type="Area2D" parent="." unique_id=1504837994]
+position = Vector2(600, 245)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SealBeacon1" unique_id=582310018]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="BeaconVisual" type="Polygon2D" parent="SealBeacon1" unique_id=213837827]
+color = Color(1, 0.84313726, 0, 1)
+polygon = PackedVector2Array(0, -20, 20, 0, 0, 20, -20, 0)
+
 [connection signal="body_entered" from="Ghost/DetectionArea" to="Ghost" method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="SealBeacon1" to="." method="_on_seal_beacon_1_body_entered"]
