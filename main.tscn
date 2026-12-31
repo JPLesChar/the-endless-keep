@@ -17,6 +17,10 @@ height = 48.0
 radius = 14.0
 height = 44.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0xm2m"]
+radius = 18.0
+height = 50.0
+
 [node name="Main" type="Node2D" unique_id=846583887]
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1194049735]
@@ -93,3 +97,10 @@ shape = SubResource("CapsuleShape2D_i3lop")
 [node name="GhostVisual" type="Polygon2D" parent="Ghost" unique_id=1739145666]
 color = Color(0.65882355, 0.33333334, 0.96862745, 1)
 polygon = PackedVector2Array(-14, -22, 14, -22, 14, 22, -14, 22)
+
+[node name="DetectionArea" type="Area2D" parent="Ghost" unique_id=1322832353]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ghost/DetectionArea" unique_id=71647330]
+shape = SubResource("CapsuleShape2D_0xm2m")
+
+[connection signal="body_entered" from="Ghost/DetectionArea" to="Ghost" method="_on_detection_area_body_entered"]

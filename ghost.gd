@@ -16,3 +16,9 @@ func _process(delta: float) -> void:
 		direction = -1
 	elif position.x <= start_x - PATROL_DISTANCE:
 		direction = 1
+
+
+func _on_detection_area_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		body.global_position = Vector2(100, 480)
+		body.velocity = Vector2.ZERO
