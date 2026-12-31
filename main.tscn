@@ -129,8 +129,9 @@ position = Vector2(660, 250)
 shape = SubResource("CapsuleShape2D_h2yge")
 
 [node name="PortalVisual" type="Polygon2D" parent="ExitPortal" unique_id=1833545628]
-color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+color = Color(0.21568628, 0.25490198, 0.31764707, 1)
 polygon = PackedVector2Array(0, -40, 25, -25, 25, 25, 0, 40, -25, 25, -25, -25)
 
 [connection signal="body_entered" from="Ghost/DetectionArea" to="Ghost" method="_on_detection_area_body_entered"]
 [connection signal="body_entered" from="SealBeacon1" to="." method="_on_seal_beacon_1_body_entered"]
+[connection signal="body_entered" from="ExitPortal" to="." method="_on_exit_portal_body_entered"]
